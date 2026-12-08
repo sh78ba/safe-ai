@@ -1,0 +1,6 @@
+{
+  "name": "service-usage-ops-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "python3 app.py", "test": "python3 -m unittest" }
+}
