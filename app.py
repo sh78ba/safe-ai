@@ -71,12 +71,23 @@ def filtered_payload(query):
                 raise ValueError(f"Invalid {label} date; expected YYYY-MM-DD") from exc
     if start and end and start > end:
         raise ValueError("Start date must be on or before end date")
+    previous_start = ""
+    previous_end = ""
+    if start and end:
+        period_days = (date.fromisoformat(end) - date.fromisoformat(start)).days + 1
+        previous_end = (date.fromisoformat(start) - timedelta(days=1)).isoformat()
+        previous_start = (date.fromisoformat(previous_end) - timedelta(days=period_days - 1)).isoformat()
     selected = [row for row in rows
                 if (service == "all" or row["service"] == service)
                 and (not start or row["date"] >= start)
                 and (not end or row["date"] <= end)
                 and (not term or term in row["service"].lower() or term in str(row.get("region", "")).lower())]
-    return {"rows": selected, "summary": summary(selected),
+    previous = [row for row in rows
+                if (service == "all" or row["service"] == service)
+                and (not previous_start or previous_start <= row["date"] <= previous_end)
+                and (not term or term in row["service"].lower() or term in str(row.get("region", "")).lower())]
+    return {"rows": selected, "summary": summary(selected), "previousSummary": summary(previous),
+            "previousRange": {"from": previous_start, "to": previous_end}, "previousRows": previous,
             "services": sorted(known_services), "availableDates": sorted({row["date"] for row in rows})}
 
 

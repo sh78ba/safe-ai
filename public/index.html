@@ -29,14 +29,14 @@
     <main class="main">
       <header class="topbar">
         <div class="crumb"><span>Operations</span><span class="slash">/</span><strong>Usage overview</strong></div>
-        <div class="top-meta"><span class="live-dot"></span><span>Last 30 days</span><span class="meta-divider"></span><span id="updated-at">Updated just now</span><button class="icon-button" id="refresh" aria-label="Refresh data"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m-4.2-2A7.5 7.5 0 0 1 18 7l2 5M4 12l2 5a7.5 7.5 0 0 0 13.2-3"/></svg></button></div>
+        <div class="top-meta"><span class="live-dot"></span><span id="top-period">Last 30 days</span><span class="meta-divider"></span><span id="updated-at">Updated just now</span><button class="icon-button" id="refresh" aria-label="Refresh data"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m-4.2-2A7.5 7.5 0 0 1 18 7l2 5M4 12l2 5a7.5 7.5 0 0 0 13.2-3"/></svg></button></div>
       </header>
 
       <section class="page-intro">
         <div>
           <p class="eyebrow">DATA THROUGH <span id="today-date">OCTOBER 30, 2026</span><span class="eyebrow-dot">·</span> DAILY CHECK-IN</p>
           <h1>Good morning.</h1>
-          <p class="intro-copy">Here’s how your services have been doing.</p>
+          <p class="intro-copy">A quick read on traffic, reliability, and service spend.</p>
         </div>
         <div class="scope-pill"><span class="scope-icon">◷</span><span id="range-label">Oct 01 — Oct 30, 2026</span><span class="scope-sep"></span><span id="scope-days">30 days</span></div>
       </section>
@@ -54,26 +54,26 @@
         <article class="stat-card">
           <div class="stat-top"><span class="stat-label">TOTAL REQUESTS</span><span class="stat-icon lavender"><svg viewBox="0 0 24 24"><path d="M4 18V6m0 12h16M8 15l3-4 3 2 5-7"/></svg></span></div>
           <div class="stat-value" id="requests-value">—</div>
-          <div class="stat-bottom"><span class="trend-chip neutral" id="requests-trend">—</span><span class="stat-note">vs. previous period</span></div>
+          <div class="stat-bottom"><span class="trend-chip neutral" id="requests-trend">—</span><span class="stat-note" id="requests-note">vs. previous period</span></div>
           <div class="sparkline" id="requests-spark" aria-hidden="true"></div>
         </article>
         <article class="stat-card">
           <div class="stat-top"><span class="stat-label">ERROR RATE</span><span class="stat-icon coral"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Zm0 5.5v5.8m0 2.8v.1"/></svg></span></div>
           <div class="stat-value" id="error-value">—</div>
-          <div class="stat-bottom"><span class="trend-chip neutral" id="error-trend">—</span><span class="stat-note">vs. previous period</span></div>
+          <div class="stat-bottom"><span class="trend-chip neutral" id="error-trend">—</span><span class="stat-note" id="error-note">vs. previous period</span></div>
           <div class="sparkline coral-line" id="error-spark" aria-hidden="true"></div>
         </article>
         <article class="stat-card">
-          <div class="stat-top"><span class="stat-label">AVG. P95 LATENCY</span><span class="stat-icon mint"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span></div>
+          <div class="stat-top"><span class="stat-label">REQUEST-WEIGHTED P95</span><span class="stat-icon mint"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span></div>
           <div class="stat-value" id="latency-value">—</div>
-          <div class="stat-bottom"><span class="trend-chip neutral" id="latency-trend">—</span><span class="stat-note">vs. previous period</span></div>
+          <div class="stat-bottom"><span class="trend-chip neutral" id="latency-trend">—</span><span class="stat-note" id="latency-note">vs. previous period</span></div>
           <div class="sparkline mint-line" id="latency-spark" aria-hidden="true"></div>
         </article>
       </section>
 
       <section class="attention" id="attention" aria-live="polite">
         <div class="attention-mark"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Zm0 5.5v5.8m0 2.8v.1"/></svg></div>
-        <div class="attention-copy"><div class="attention-title"><span class="attention-kicker">WORTH A LOOK</span><span class="attention-live"><i></i> AUTO-DETECTED</span></div><p id="attention-text">Checking service health…</p></div>
+        <div class="attention-copy"><div class="attention-title"><span class="attention-kicker">OPERATIONS SIGNAL</span><span class="attention-live"><i></i> AUTO-DETECTED</span></div><p id="attention-text">Checking service health…</p></div>
         <div class="attention-metric"><span id="attention-rate">—</span><small>error rate</small></div>
         <button class="attention-link" id="focus-service">View service <span>↗</span></button>
       </section>
@@ -81,22 +81,22 @@
       <section class="analysis-grid">
         <article class="panel trend-panel">
           <div class="panel-heading"><div><span class="section-index">01</span><h2>Traffic &amp; reliability</h2><p>Daily requests and error rate across the selected period</p></div><div class="chart-legend"><span><i class="legend-bar"></i> Requests</span><span><i class="legend-line"></i> Error rate</span></div></div>
-          <div class="chart-summary"><strong id="chart-range">—</strong><span id="chart-coverage">—</span></div>
+          <div class="chart-summary"><strong id="chart-range">—</strong><span class="chart-scales"><span>Requests <b id="request-scale">—</b></span><span>Error rate <b id="error-scale">—</b></span></span><span id="chart-coverage">—</span></div>
           <div class="chart-wrap"><div class="y-labels"><span id="axis-top">—</span><span id="axis-mid">—</span><span>0</span></div><div class="chart" id="traffic-chart" role="img" aria-label="Daily requests and error rate chart"></div></div>
           <div class="chart-xlabels" id="chart-labels"></div>
-          <div class="chart-foot"><span><i class="foot-dot"></i> No data is shown for missing service days</span><span id="chart-units">REQUESTS / DAY</span></div>
+          <div class="chart-foot"><span><i class="foot-dot"></i> Bars: requests · dots: error rate · gaps: no observation</span><span id="chart-units">REQUESTS / DAY</span></div>
         </article>
         <article class="panel spend-panel">
           <div class="panel-heading"><div><span class="section-index">02</span><h2>Spend by service</h2><p>Share of recorded infrastructure cost</p></div><button class="more-button" aria-label="More information">···</button></div>
-          <div class="spend-total"><span id="spend-total">—</span><small>USD total</small></div>
+          <div class="spend-total"><span id="spend-total">—</span><small>USD total</small><span class="spend-context" id="spend-context">—</span></div>
           <div class="spend-list" id="spend-list"></div>
           <div class="spend-foot"><span>Across <strong id="service-count">—</strong> services</span><span>30 day period</span></div>
         </article>
       </section>
 
       <section class="panel table-panel">
-        <div class="panel-heading table-heading"><div><span class="section-index">03</span><h2>Service health</h2><p>Sorted by error rate · latest available day in range</p></div><div class="table-status"><span class="live-dot"></span><span id="table-count">— services</span></div></div>
-        <div class="table-scroll"><table><thead><tr><th>SERVICE</th><th>STATUS</th><th>REQUESTS</th><th>ERROR RATE</th><th>P95 LATENCY</th><th>SPEND</th><th>COVERAGE</th><th></th></tr></thead><tbody id="service-table"></tbody></table></div>
+        <div class="panel-heading table-heading"><div><span class="section-index">03</span><h2>Service health</h2><p>Sorted by error rate · threshold: watch ≥ 0.75%, action ≥ 2.00%</p></div><div class="table-status"><span class="live-dot"></span><span id="table-count">— services</span></div></div>
+        <div class="table-scroll"><table><thead><tr><th>SERVICE</th><th>STATUS</th><th>REQUESTS</th><th>ERROR RATE</th><th>FAILED REQUESTS</th><th>P95 LATENCY</th><th>SPEND</th><th>COVERAGE</th><th></th></tr></thead><tbody id="service-table"></tbody></table></div>
         <div class="table-footer"><span id="table-footnote">Showing all services in the selected period</span><button id="show-all">View all services <span>→</span></button></div>
       </section>
       <footer class="footer"><span>OPS / USAGE INTELLIGENCE</span><span>DATA WINDOW <b id="footer-window">—</b></span><span>BUILT FOR THE MORNING CHECK-IN <i>✳</i></span></footer>

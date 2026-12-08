@@ -34,6 +34,15 @@ class UsageDataTests(unittest.TestCase):
         self.assertEqual(len(result["rows"]), 3)
         self.assertEqual(len(result["services"]), 8)
         self.assertEqual(len(result["availableDates"]), 30)
+        self.assertEqual(result["previousRange"], {"from": "2026-09-28", "to": "2026-09-30"})
+        self.assertEqual(result["previousSummary"]["records"], 0)
+        self.assertEqual(result["previousRows"], [])
+
+    def test_previous_window_matches_selected_window_length(self):
+        result = filtered_payload(parse_qs("from=2026-10-10&to=2026-10-12"))
+        self.assertEqual(result["previousRange"], {"from": "2026-10-07", "to": "2026-10-09"})
+        self.assertEqual(result["summary"]["records"], 25)
+        self.assertEqual(result["previousSummary"]["records"], 24)
 
 
 if __name__ == "__main__":
